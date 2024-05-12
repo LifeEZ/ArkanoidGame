@@ -1,6 +1,7 @@
 #pragma once
 #include <mathfu/rect.h>
 #include <mathfu/vector.h>
+#include <iostream>
 
 using Rect = mathfu::Rect<float>;
 using Vect = mathfu::Vector<float, 2>;

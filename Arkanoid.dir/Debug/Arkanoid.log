@@ -1,2 +1,9 @@
 ﻿  arkanoid_impl.cpp
+  Ball.cpp
+  Brick.cpp
+  BricksManager.cpp
+  Entity.cpp
+  main.cpp
+  Paddle.cpp
+  Generating Code...
   Arkanoid.vcxproj -> C:\Users\Lavon\Desktop\game\Debug\Arkanoid.exe

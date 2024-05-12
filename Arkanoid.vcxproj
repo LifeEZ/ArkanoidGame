@@ -59,7 +59,7 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
     <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\Lavon\Desktop\game\Debug\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)Debug\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Arkanoid.dir\Debug\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Arkanoid</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
@@ -86,7 +86,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\Lavon\Desktop\game\mathfu-1.1.0\include;C:\Users\Lavon\Desktop\game\glfw-3.3.3\deps;C:\Users\Lavon\Desktop\game\imgui-1.82;C:\Users\Lavon\Desktop\game\imgui-1.82\backends;C:\Users\Lavon\Desktop\game\glfw-3.3.3\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)mathfu-1.1.0\include;$(ProjectDir)glfw-3.3.3\deps;$(ProjectDir)imgui-1.82;$(ProjectDir)imgui-1.82\backends;$(ProjectDir)glfw-3.3.3\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -120,8 +120,8 @@
       <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
-      <ImportLibrary>C:/Users/Lavon/Desktop/game/Debug/Arkanoid.lib</ImportLibrary>
-      <ProgramDataBaseFile>C:/Users/Lavon/Desktop/game/Debug/Arkanoid.pdb</ProgramDataBaseFile>
+      <ImportLibrary>$(ProjectDir)Debug\Arkanoid.lib</ImportLibrary>
+      <ProgramDataBaseFile>$(ProjectDir)Debug\Arkanoid.pdb</ProgramDataBaseFile>
       <SubSystem>Console</SubSystem>
     </Link>
     <ProjectReference>
