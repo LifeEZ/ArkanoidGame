@@ -78,9 +78,9 @@ private:
 	void draw(ImGuiIO& io, ImDrawList& draw_list) override;
 
 	void handle_collisions(ArkanoidDebugData& debug_data, float elapsed);
-	float check_screen_collision(const Ball& ball, ArkanoidDebugData& debug_data, float elapsed);
-	float check_paddle_collision(const Ball& ball, const Paddle& paddle, ArkanoidDebugData& debug_data, float elapsed);
-	float check_bricks_collision(const Ball& ball, const BricksManager& bricks_manager, ArkanoidDebugData& debug_data, float elapsed);
+	float check_screen_collision(Ball& ball, ArkanoidDebugData& debug_data, float elapsed);
+	float check_paddle_collision(Ball& ball, Paddle& paddle, ArkanoidDebugData& debug_data, float elapsed);
+	float check_bricks_collision(Ball& ball, Brick& brick,ArkanoidDebugData& debug_data, float elapsed);
 
 	int m_score;
 	int m_lives;

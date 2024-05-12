@@ -30,24 +30,24 @@ void ArkanoidImpl::reset(const ArkanoidSettings& settings)
 	m_lives = 3;
 
 	//setting bricks' properties
-	//m_bricks_manager.set_bricks_settings(settings);
+	m_bricks_manager.set_bricks_settings(settings);
 
 	//setting paddle properties
-	//m_paddle.set_properties(350.f, settings.paddle_width);
-	//const Vect bottom_middle_pos = Vect((world_size.x - m_paddle.get_width()) / 2.f, world_size.y - m_paddle.get_height());
-	//m_paddle.set_position(bottom_middle_pos);
+	m_paddle.set_properties(350.f, settings.paddle_width);
+	const Vect bottom_middle_pos = Vect((world_size.x - m_paddle.get_width()) / 2.f, world_size.y - m_paddle.get_height());
+	m_paddle.set_position(bottom_middle_pos);
 
 	//setting ball properties
-	//m_ball.set_properties(settings.ball_speed, settings.ball_radius);
-	//m_ball.set_x(m_paddle.get_x() + (m_paddle.get_width() - m_ball.get_radius()) / 2);
-	//m_ball.set_y(m_paddle.get_y() - m_ball.get_radius() - 20.f);
-	//m_ball.attach_to_paddle(m_paddle);
+	m_ball.set_properties(settings, {1,1});
+	m_ball.set_x(m_paddle.get_x() + (m_paddle.get_width() - m_ball.get_radius()) / 2);
+	m_ball.set_y(m_paddle.get_y() - m_ball.get_radius() - 20.f);
+	m_ball.attach_to_paddle(m_paddle);
 
 
 	//DEBUG
-	m_ball.set_properties(settings, {1, 1});
-	m_ball.set_x(world_size.x / 2 - 100.f);
-	m_ball.set_y(world_size.y / 2);
+	//m_ball.set_properties(settings, {1, 1});
+	//m_ball.set_x(world_size.x / 2 - 100.f);
+	//m_ball.set_y(world_size.y / 2);
 
 	m_brick.set_width(100);
 	m_brick.set_height(50);
@@ -134,13 +134,19 @@ void ArkanoidImpl::handle_collisions(ArkanoidDebugData& debug_data, float elapse
 	float remaining_time = elapsed;
 	remaining_time = check_screen_collision(m_ball, debug_data, remaining_time);
 	//remaining_time = check_paddle_collision(m_ball, m_paddle, debug_data, remaining_time);
-	remaining_time = check_bricks_collision(m_ball, m_bricks_manager, debug_data, remaining_time);
+	for (auto& brick : BricksManager::get_instance().get_bricks()) {
+		float starting_time = remaining_time;
+		remaining_time = check_bricks_collision(m_ball, brick, debug_data, remaining_time);
+		if (starting_time != remaining_time) {
+			break;
+		}
+	}
 }
 
 
 
 
-float ArkanoidImpl::check_screen_collision(const Ball& ball, ArkanoidDebugData& debug_data, float elapsed)
+float ArkanoidImpl::check_screen_collision(Ball& ball, ArkanoidDebugData& debug_data, float elapsed)
 {
 	float radius = ball.get_radius();
 	Vect start_pos = ball.get_position();
@@ -201,22 +207,22 @@ float ArkanoidImpl::check_screen_collision(const Ball& ball, ArkanoidDebugData& 
 	return remaining_time;
 }
 
-float ArkanoidImpl::check_paddle_collision(const Ball& ball, const Paddle& paddle, ArkanoidDebugData& debug_data,
+float ArkanoidImpl::check_paddle_collision(Ball& ball, Paddle& paddle, ArkanoidDebugData& debug_data,
 	float elapsed)
 {
-	return 0.f;
+	return 0.1f;
 }
 
-float ArkanoidImpl::check_bricks_collision(const Ball& ball, const BricksManager& bricks_manager, ArkanoidDebugData& debug_data, float elapsed)
+float ArkanoidImpl::check_bricks_collision(Ball& ball, Brick& brick, ArkanoidDebugData& debug_data, float elapsed)
 {
 	Vect ball_center = ball.get_position();
 	Vect ball_velocity = ball.get_velocity();
 	float ball_radius = ball.get_radius();
 
 	//DEBUG
-	Vect rect_pos = m_brick.get_position();
-	float rect_width = m_brick.get_width();
-	float rect_height = m_brick.get_height();
+	Vect rect_pos = brick.get_position();
+	float rect_width = brick.get_width();
+	float rect_height = brick.get_height();
 	//UNTIL HERE
 
 	Vect inflated_rect_min = rect_pos - Vect(ball_radius, ball_radius);
@@ -268,7 +274,7 @@ float ArkanoidImpl::check_bricks_collision(const Ball& ball, const BricksManager
 			(inv_velocity.x < 0.0f ? Vect(1.0f, 0.0f) : Vect(-1.0f, 0.0f)) :
 			(inv_velocity.y < 0.0f ? Vect(0.0f, 1.0f) : Vect(0.0f, -1.0f));
 	}
-	m_ball.on_brick_collision(debug_data, m_brick, elapsed, ball.get_position() + ball.get_velocity() * t_entry, normal, t_entry);
+	m_ball.on_brick_collision(debug_data, brick, elapsed, ball.get_position() + ball.get_velocity() * t_entry, normal, t_entry);
 	remaining_time = elapsed - t_entry; // Update remaining time
 
 	return remaining_time; 
@@ -280,10 +286,10 @@ void ArkanoidImpl::draw(ImGuiIO& io, ImDrawList& draw_list)
 	m_ball.draw_trajectory(draw_list, world_to_screen); // Draw trajectory first
 	m_ball.draw(draw_list, world_to_screen); // Draw the ball on top
 	//m_paddle.draw(draw_list, world_to_screen);
-	//m_bricks_manager.draw(draw_list, world_to_screen);
-	m_brick.draw(draw_list, world_to_screen);
+	m_bricks_manager.draw(draw_list, world_to_screen);
 
 	//DEBUG
+	//m_brick.draw(draw_list, world_to_screen);
 	
 
 	draw_list.AddLine(Vect(0, world_size.y / 2) * world_to_screen,

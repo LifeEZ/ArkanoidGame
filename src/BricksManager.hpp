@@ -15,9 +15,11 @@ public:
 
 	void check_collisions(Ball& ball, Vect& normal);
 
+	std::list<Brick>& get_bricks();
+private:
 	//DEBUG
 	std::list<Brick> m_bricks;
-private:
+
 	float m_initial_upper_padding;
 	float m_initial_side_padding;
 

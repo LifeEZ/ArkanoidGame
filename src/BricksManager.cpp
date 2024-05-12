@@ -67,6 +67,11 @@ void BricksManager::check_collisions(Ball& ball, Vect& normal)
 	}
 }
 
+std::list<Brick>& BricksManager::get_bricks()
+{
+	return m_bricks;
+}
+
 ImColor BricksManager::interpolate_colour(const ImColor& start, const ImColor& end, float t)
 {
 	return {
