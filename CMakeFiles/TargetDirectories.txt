@@ -1,0 +1,7 @@
+C:/Users/Lavon/Desktop/game/CMakeFiles/glad.dir
+C:/Users/Lavon/Desktop/game/CMakeFiles/imgui.dir
+C:/Users/Lavon/Desktop/game/CMakeFiles/Arkanoid.dir
+C:/Users/Lavon/Desktop/game/CMakeFiles/ALL_BUILD.dir
+C:/Users/Lavon/Desktop/game/CMakeFiles/ZERO_CHECK.dir
+C:/Users/Lavon/Desktop/game/glfw_binary/CMakeFiles/ALL_BUILD.dir
+C:/Users/Lavon/Desktop/game/glfw_binary/src/CMakeFiles/glfw.dir
