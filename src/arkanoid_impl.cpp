@@ -30,6 +30,7 @@ void ArkanoidImpl::reset(const ArkanoidSettings& settings)
 	m_lives = 3;
 
 	//setting bricks' properties
+	m_bricks_manager = BricksManager::get_instance();
 	m_bricks_manager.set_bricks_settings(settings);
 
 	//setting paddle properties
@@ -134,12 +135,16 @@ void ArkanoidImpl::handle_collisions(ArkanoidDebugData& debug_data, float elapse
 	float remaining_time = elapsed;
 	remaining_time = check_screen_collision(m_ball, debug_data, remaining_time);
 	//remaining_time = check_paddle_collision(m_ball, m_paddle, debug_data, remaining_time);
-	for (auto& brick : BricksManager::get_instance().get_bricks()) {
+	auto it = m_bricks_manager.get_bricks().begin();
+	while (it != m_bricks_manager.get_bricks().end()) {
+		auto& brick = *it;
 		float starting_time = remaining_time;
 		remaining_time = check_bricks_collision(m_ball, brick, debug_data, remaining_time);
 		if (starting_time != remaining_time) {
+			it = m_bricks_manager.get_bricks().erase(it);
 			break;
 		}
+		++it;
 	}
 }
 
